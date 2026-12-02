@@ -30,3 +30,4 @@ int main(void)
 
     return pthread_join(thread, NULL) != 0;
 }
+
