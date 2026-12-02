@@ -23,6 +23,7 @@ int main(int argc, char **argv)
 
 #if 0
     //바로 종료 x
+	//Ctrl+C를 누르면 터미널의 포그라운드 작업에 전달되는 중단 시그널
 	sig_ret = signal(SIGINT, sigint_handler);
 	if(sig_ret == SIG_ERR) {
 		printf("[%d] can't set signal handler\n", pid);
@@ -32,7 +33,8 @@ int main(int argc, char **argv)
 
 #if 0
    //바로 종료댐 
-   //SIG_DFL 프로세스 종료
+   //SIG_DFL 프로세스 종료c
+   //SIG_DFL 기본대로 동작
 	sig_ret = signal(SIGINT, SIG_DFL);
 	if(sig_ret == SIG_ERR) {
 		printf("[%d] can't set signal handler\n", pid);
@@ -41,6 +43,7 @@ int main(int argc, char **argv)
 #endif
 
 #if 1
+    //무시 SIG_IGN
 	sig_ret = signal(SIGINT, SIG_IGN);
 	if(sig_ret == SIG_ERR) {
 		printf("[%d] can't set signal handler\n", pid);
