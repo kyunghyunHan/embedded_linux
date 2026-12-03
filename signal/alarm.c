@@ -17,6 +17,8 @@ int main(int argc, char **argv)
 {
 	sighandler_t sig_ret;
 	unsigned int alarm_ret;
+		sig_pid = (pid_t)atoi(argv[1]);
+
 	int i;
 
 	printf("[%d] running %s\n", pid = getpid(), argv[0]);

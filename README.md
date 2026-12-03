@@ -6,6 +6,19 @@
 chmod +x act_led.sh uart_status.sh uart_send.sh
 ```
 
+## 실습 파일 구성
+
+- `signal/`: 시그널 송수신, 알람, 타임아웃 실습 (`signal*.c`, `send.c`, `alarm*.c`, `timeout.c`, `sleeping*.c`, `test.c`, `usagi.c`)
+- `process/`: 프로세스, 스레드, 파이프 실습 (`process*.c`, `test.sh`)
+
+기존 실행 파일도 해당 폴더에 함께 보관합니다. 각 폴더로 이동한 뒤 컴파일하고 실행하세요.
+
+```bash
+cd signal
+gcc signal.c -o signal
+./signal
+```
+
 ## ACT LED 켜기
 
 초록색 ACT LED의 기존 트리거와 밝기를 저장하고, 자동 트리거를 끈 뒤 최대 밝기로 3초간 켭니다. 정상 종료와 Ctrl+C 모두 기존 값을 복원합니다. sysfs 쓰기 권한을 위해 `sudo`로 실행합니다.

@@ -12,7 +12,7 @@ void sigint_handler(int signal)
 }
 
 int main(int argc, char **argv)
-{
+{ 
 	sighandler_t sig_ret;
 
         if(argc != 1) {
@@ -45,9 +45,10 @@ int main(int argc, char **argv)
 #if 1
     //무시 SIG_IGN
 	sig_ret = signal(SIGINT, SIG_IGN);
+	//SIG_IGN 은 무시
 	if(sig_ret == SIG_ERR) {
 		printf("[%d] can't set signal handler\n", pid);
-		return EXIT_FAILURE;
+		return EXIT_FAILURE;//1
 	}
 #endif
 
