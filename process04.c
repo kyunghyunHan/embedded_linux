@@ -1,3 +1,4 @@
+//SIGTERM을 받았는데 자식이 계속 실행되는 경우
 #define _POSIX_C_SOURCE 200809L
 
 #include <signal.h>

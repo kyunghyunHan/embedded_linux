@@ -22,6 +22,7 @@ int main(int argc, char **argv)
 	sig_num = atoi(argv[2]);
 
 	printf("[%d] sending signal %d to process %d\n", pid, sig_num, sig_pid);
+	//kill 송신
 	ret = kill(sig_pid, sig_num);
 	if(ret == -1) {
 		printf("[%d] error: %s\n", pid, strerror(errno));

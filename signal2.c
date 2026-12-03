@@ -31,7 +31,7 @@ int main(int argc, char **argv)
 		printf("[%d] can't set signal handler\n", pid);
 		return EXIT_FAILURE;
 	}
-
+  //사옹자 정의
 	sig_ret = signal(SIGUSR1, sigusr1_handler);
 	if(sig_ret == SIG_ERR) {
 		printf("[%d] can't set signal handler\n", pid);
