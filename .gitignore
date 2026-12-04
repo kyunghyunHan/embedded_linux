@@ -12,3 +12,6 @@
 *.out
 *.exe
 *.dSYM/
+
+# macOS 폴더 메타데이터
+.DS_Store
