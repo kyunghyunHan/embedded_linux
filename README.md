@@ -19,6 +19,47 @@ gcc signal.c -o signal
 ./signal
 ```
 
+## 루트 Makefile로 예제 실행
+
+저장소 루트에서 실행하면 필요한 C 파일을 자동으로 컴파일한 뒤 실행합니다.
+실행 파일은 `build/ex/`에 생성하며, 소스를 수정하면 다시 컴파일합니다.
+
+```bash
+make                  # 명령 목록
+make ex13-run         # 파이프 쓰기/읽기
+make ex14-run         # 부모/자식 프로세스 간 파이프
+make ex15-run         # popen으로 현재 디렉터리 목록 출력
+make ex15-run ARGS=ex # 다른 디렉터리를 인자로 전달
+make ex13             # 실행 없이 컴파일만
+make clean            # 빌드 결과와 예제 FIFO 삭제 (실행을 종료한 뒤 사용)
+```
+
+EX16은 터미널 두 개에서 각각 실행합니다. 읽기는 쓰기 프로세스가 연결될 때까지 기다립니다.
+
+```bash
+# 터미널 1
+make ex16-run
+# 터미널 2
+make ex16-write-run ARGS=hello
+```
+
+EX17도 두 터미널에서 `make ex17-run`과 `make ex17-write-run ARGS=hello`를
+실행합니다. 읽기를 종료하려면 쓰기 터미널에서 `make ex17-write-run ARGS=exit`를 실행하세요.
+`ex16-read-run`, `ex17-read-run`으로 읽기를 명시할 수도 있습니다.
+
+EX18 메시지 큐 예제는 다음 순서로 실행합니다.
+
+```bash
+make ex18-run                       # 메시지 전송
+make ex18-recv-run ARGS=1            # 타입 1 메시지 수신
+make ex18-ctl-run ARGS=IPC_STAT      # 큐 상태 확인
+make ex18-ctl-run ARGS=IPC_RMID      # 실습 후 큐 삭제
+```
+
+`make all`은 EX13~EX18 전체를 컴파일합니다. EX18의 `msgctl.c`는 Linux 전용
+구조체 필드를 사용하므로 전체 빌드와 큐 관리 명령은 Raspberry Pi/Linux에서 실행하세요.
+컴파일러와 옵션은 `make ex13 CC=gcc CFLAGS='-Wall -g'`처럼 지정할 수 있습니다.
+
 ## ACT LED 켜기
 
 초록색 ACT LED의 기존 트리거와 밝기를 저장하고, 자동 트리거를 끈 뒤 최대 밝기로 3초간 켭니다. 정상 종료와 Ctrl+C 모두 기존 값을 복원합니다. sysfs 쓰기 권한을 위해 `sudo`로 실행합니다.

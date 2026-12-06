@@ -15,3 +15,7 @@
 
 # macOS 폴더 메타데이터
 .DS_Store
+
+# 루트 Makefile과 빌드 결과
+!Makefile
+/build/
