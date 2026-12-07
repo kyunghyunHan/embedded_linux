@@ -22,7 +22,7 @@ gcc signal.c -o signal
 ## 루트 Makefile로 예제 실행
 
 저장소 루트에서 실행하면 필요한 C 파일을 자동으로 컴파일한 뒤 실행합니다.
-실행 파일은 `build/ex/`에 생성하며, 소스를 수정하면 다시 컴파일합니다.
+실행 파일은 `build/ex/`, `build/low_level/`, `build/fork/`에 생성하며, 소스를 수정하면 다시 컴파일합니다.
 
 ```bash
 make                  # 명령 목록
@@ -31,6 +31,10 @@ make ex14-run         # 부모/자식 프로세스 간 파이프
 make ex15-run         # popen으로 현재 디렉터리 목록 출력
 make ex15-run ARGS=ex # 다른 디렉터리를 인자로 전달
 make ex13             # 실행 없이 컴파일만
+make low_level        # low_level/*.c 컴파일
+make low_level-run    # open 예제 실행 (루트에 test.txt 필요)
+make cow              # fork/cow.c 컴파일
+make cow-run          # 부모/자식의 변수 값과 주소 출력
 make clean            # 빌드 결과와 예제 FIFO 삭제 (실행을 종료한 뒤 사용)
 ```
 
@@ -56,7 +60,10 @@ make ex18-ctl-run ARGS=IPC_STAT      # 큐 상태 확인
 make ex18-ctl-run ARGS=IPC_RMID      # 실습 후 큐 삭제
 ```
 
-`make all`은 EX13~EX18 전체를 컴파일합니다. EX18의 `msgctl.c`는 Linux 전용
+`low_level-run`은 저장소 루트의 `test.txt`를 읽기 전용으로 엽니다. 실행 전에
+`touch test.txt`로 파일을 준비하세요.
+
+`make all`은 EX13~EX18, `low_level`, `cow`를 모두 컴파일합니다. EX18의 `msgctl.c`는 Linux 전용
 구조체 필드를 사용하므로 전체 빌드와 큐 관리 명령은 Raspberry Pi/Linux에서 실행하세요.
 컴파일러와 옵션은 `make ex13 CC=gcc CFLAGS='-Wall -g'`처럼 지정할 수 있습니다.
 

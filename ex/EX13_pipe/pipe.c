@@ -49,3 +49,10 @@ int main(int argc, char **argv)
 
 	return EXIT_SUCCESS;
 }
+
+
+/*
+하나의 프로세스에서 pIpe생성 
+
+데이터를 쓰고 읽어오는 IPC
+*/

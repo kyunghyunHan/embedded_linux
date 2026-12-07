@@ -24,6 +24,7 @@ int main(int argc, char **argv)
 
 	sprintf(cmd, "ls %s", argv[1]);
 	fp_r = popen(cmd, "r");
+	//popen()과 pclose()
 	if(fp_r == NULL) {
 		printf("[%d] error: %s (%d)\n", pid, strerror(errno), __LINE__);
 		return EXIT_FAILURE;

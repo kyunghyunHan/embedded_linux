@@ -6,7 +6,7 @@
 #include <fcntl.h>
 #include <sys/types.h>
 #include <sys/stat.h>
-
+/* */
 #define MAX_BUF 512
 #define PATH_FIFO "./my_fifo"
 

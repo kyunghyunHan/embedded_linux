@@ -14,8 +14,10 @@ EX17_WRITE := $(BUILD_DIR)/ex/EX17_fifo_nb/wfifo
 EX18_SEND := $(BUILD_DIR)/ex/EX18_msg/msgsnd
 EX18_RECV := $(BUILD_DIR)/ex/EX18_msg/msgrcv
 EX18_CTL := $(BUILD_DIR)/ex/EX18_msg/msgctl
+LOW_LEVEL := $(patsubst %.c,$(BUILD_DIR)/%,$(wildcard low_level/*.c))
+COW := $(BUILD_DIR)/fork/cow
 
-.PHONY: help all clean ex13 ex14 ex15 ex16 ex17 ex18 \
+.PHONY: help all clean low_level low_level-run cow cow-run ex13 ex14 ex15 ex16 ex17 ex18 \
         ex13-run ex14-run ex15-run ex16-run ex16-read-run ex16-write-run \
         ex17-run ex17-read-run ex17-write-run ex18-run ex18-send-run \
         ex18-recv-run ex18-ctl-run
@@ -29,10 +31,14 @@ help:
 	  'make ex18-run                        : send messages' \
 	  'make ex18-recv-run [ARGS=1]           : receive a message of the given type' \
 	  'make ex18-ctl-run [ARGS=IPC_STAT]     : inspect queue (Linux); IPC_RMID removes it' \
+	  'make low_level / low_level-run       : build low-level examples / run open' \
+	  'make cow / cow-run                   : build / run copy-on-write example' \
 	  'make ex13 ... ex18 / all              : build only' \
 	  'make clean                           : remove build outputs and example FIFOs'
 
-all: ex13 ex14 ex15 ex16 ex17 ex18
+all: ex13 ex14 ex15 ex16 ex17 ex18 low_level cow
+low_level: $(LOW_LEVEL)
+cow: $(COW)
 ex13: $(EX13)
 ex14: $(EX14)
 ex15: $(EX15)
@@ -45,6 +51,12 @@ $(BUILD_DIR)/%: %.c
 	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(LDFLAGS) $(LDLIBS) -o $@
 
 $(EX18_SEND) $(EX18_RECV) $(EX18_CTL): ex/EX18_msg/msg.h
+
+low_level-run: $(BUILD_DIR)/low_level/open
+	./$(BUILD_DIR)/low_level/open $(ARGS)
+
+cow-run: $(COW)
+	./$(COW) $(ARGS)
 
 ex13-run: $(EX13)
 	./$(EX13) $(ARGS)
@@ -86,4 +98,4 @@ ex18-ctl-run: $(EX18_CTL)
 	./$(EX18_CTL) $(ARGS)
 
 clean:
-	rm -rf $(BUILD_DIR)/ex
+	rm -rf $(BUILD_DIR)/ex $(BUILD_DIR)/low_level $(COW)
