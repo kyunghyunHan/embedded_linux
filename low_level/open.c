@@ -14,6 +14,14 @@ int main(void)
         return EXIT_FAILURE;
     }
     /*
+    0 ->stdin 
+    1 ->stdout
+    2 ->stderr
+    은 사용중 
+    그래서 3번할당
+
+    open은 사용하지 않는 FD중 가장 낮은 번호 반환
+
     
     
     */

@@ -29,7 +29,7 @@ int main(int argc, char **argv)
 		printf("[%d] error: %s (%d)\n", pid, strerror(errno), __LINE__);
 		return EXIT_FAILURE;
 	}
-
+    //31->  /0처리
 	for(;;) {
 		ulen = fread(buf, 1, BUF_SIZE-1, fp_r);
 		if(ulen == 0) break;

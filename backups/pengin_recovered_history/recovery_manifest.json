@@ -1,0 +1,20 @@
+{
+  "note": "Exact VS Code local-history copies. lcd_render_recovered.c is only a partial LCD implementation; missing headers and GPIO sources have not been recovered.",
+  "files": [
+    {
+      "file": "game_previous.c",
+      "source": "/Users/hangyeonghyeon/Library/Application Support/Code/User/History/-5164985f/0sSf.c",
+      "sha256": "95b468a047533c5666dba7f4eb93ec33833c090428c6f6e08fa9b26a58f76167"
+    },
+    {
+      "file": "lcd_render_recovered.c",
+      "source": "/Users/hangyeonghyeon/Library/Application Support/Code/User/History/5c55a54b/SVvf.c",
+      "sha256": "c490bfdb4983f15e6c8c69f272ca4e69bb46539a7e427b967f05c9940516ddeb"
+    },
+    {
+      "file": "pengin_saved.c",
+      "source": "/Users/hangyeonghyeon/Library/Application Support/Code/User/History/-3cc97b5c/4ml2.c",
+      "sha256": "c3d3b879dca6818c1d3bdb7712439f1cebe43d23b0371717b48ff24149864404"
+    }
+  ]
+}

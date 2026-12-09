@@ -63,7 +63,23 @@ make ex18-ctl-run ARGS=IPC_RMID      # 실습 후 큐 삭제
 `low_level-run`은 저장소 루트의 `test.txt`를 읽기 전용으로 엽니다. 실행 전에
 `touch test.txt`로 파일을 준비하세요.
 
-`make all`은 EX13~EX18, `low_level`, `cow`를 모두 컴파일합니다. EX18의 `msgctl.c`는 Linux 전용
+EX19~EX22는 루트에서 한꺼번에 빌드하거나 각 예제 폴더에서 빌드할 수 있습니다.
+
+```bash
+make ex19 ex20 ex21 ex22   # build/ex/ 아래에 실행 파일 생성
+cd ex/EX20_sem
+make                      # 현재 예제 폴더에 semctl, rw 생성
+./semctl SETVAL            # 잠금 초기화 후 rw 실행
+./rw
+./semctl IPC_RMID          # 실습 종료 후 세마포어 삭제
+```
+
+EX21은 `./shmput`을 시작한 뒤 다른 터미널에서 같은 폴더의 `./shmget`을 실행합니다.
+EX22는 먼저 `./semctl SETVAL`로 초기화한 뒤 같은 순서로 실행합니다.
+종료 후 `./shmctl IPC_RMID`로 공유 메모리를 삭제하고, EX22는 `./semctl IPC_RMID`도 실행합니다.
+EX20/22의 세마포어 키와 EX21/22의 공유 메모리 키가 같으므로 각 실험은 따로 실행하세요.
+
+`make all`은 EX13~EX22, `low_level`, `cow`를 모두 컴파일합니다. EX18의 `msgctl.c`는 Linux 전용
 구조체 필드를 사용하므로 전체 빌드와 큐 관리 명령은 Raspberry Pi/Linux에서 실행하세요.
 컴파일러와 옵션은 `make ex13 CC=gcc CFLAGS='-Wall -g'`처럼 지정할 수 있습니다.
 

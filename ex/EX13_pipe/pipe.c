@@ -55,4 +55,7 @@ int main(int argc, char **argv)
 하나의 프로세스에서 pIpe생성 
 
 데이터를 쓰고 읽어오는 IPC
+
+fd_pipe[0] 읽기 전용
+fd_pipe[1] 쓰기 전용
 */
