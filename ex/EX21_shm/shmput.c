@@ -211,4 +211,3 @@ int main(int argc, char **argv)
     printf("[%d] terminted\n", pid);
 
     return EXIT_SUCCESS;
-}

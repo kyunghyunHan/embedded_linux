@@ -36,7 +36,12 @@ int adxl_read_axis(int fd, unsigned address, int axis, int *sample)
      */
     uint8_t data[2];
 
-    /* 4. I2C 통신 메시지 2개 설정 */
+    /* 4. I2C 통신 메시지 2개 설정 
+ - Write: 레지스터의 주소를 전송하는 것. 측정값을 변경하지 않음.
+ ADXL345 센서 내부의 레지스터 주소 포인터(Register Address Pointer)에 읽을 주소를 전달하
+- Read: 레지스터에 저장된 측정값을 가져오는 것.
+    
+    */
     struct i2c_msg messages[2] = {
         {
             /* 첫 번째 메시지: Write */
