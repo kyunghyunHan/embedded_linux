@@ -1,15 +1,36 @@
-# 각 예제 폴더에서 make를 실행하면 해당 TARGET 실행 파일을 생성한다.
-CC ?= cc
-CFLAGS ?= -Wall -Wextra -g
-TARGETS := $(strip $(TARGET1) $(TARGET2) $(TARGET3) $(TARGET4))
-.DEFAULT_GOAL := all
-.DELETE_ON_ERROR:
+CC = gcc
+CFLAGS = -c -Wall
 
-.PHONY: all clean
+TARGETS = $(TARGET1) $(TARGET2) $(TARGET3) $(TARGET4)
 all: $(TARGETS)
 
-$(TARGETS): %: %.c $(wildcard *.h)
-	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(LDFLAGS) $(LDLIBS) -o $@
+ifdef TARGET1
+TARGET1_OBJS = $(TARGET1).o
+$(TARGET1): $(TARGET1_OBJS)
+	$(CC) -o $@ $(TARGET1_OBJS) $(LFLAGS)
+endif
+
+ifdef TARGET2
+TARGET2_OBJS = $(TARGET2).o
+$(TARGET2): $(TARGET2_OBJS)
+	$(CC) -o $@ $(TARGET2_OBJS) $(LFLAGS)
+endif
+
+ifdef TARGET3
+TARGET3_OBJS = $(TARGET3).o
+$(TARGET3): $(TARGET3_OBJS)
+	$(CC) -o $@ $(TARGET3_OBJS) $(LFLAGS)
+endif
+
+ifdef TARGET4
+TARGET4_OBJS = $(TARGET4).o
+$(TARGET4): $(TARGET4_OBJS)
+	$(CC) -o $@ $(TARGET4_OBJS) $(LFLAGS)
+endif
+
+%.o:%.c
+	$(CC) $(CFLAGS) $<
 
 clean:
-	rm -f $(TARGETS)
+	rm -f $(TARGETS) *.o
+
