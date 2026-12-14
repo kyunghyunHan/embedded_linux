@@ -1,0 +1,20 @@
+obj-m += sk.o
+
+KDIR := /lib/modules/$(shell uname -r)/build
+PWD := $(shell pwd)
+
+# User App
+USER_APP := sk_app
+USER_SRC := sk_app.c
+
+all: kernel user
+
+kernel:
+	$(MAKE) -C $(KDIR) M=$(PWD) modules
+
+user:
+	$(CC) -o $(USER_APP) $(USER_SRC)
+
+clean:
+	$(MAKE) -C $(KDIR) M=$(PWD) clean
+	$(RM) $(USER_APP)
