@@ -55,3 +55,5 @@ int main(int argc, char **argv)
 
 
 
+// alarm()은 시그널 발생 예약, pause()는 시그널 대기
+// 알람은 하나만 유지되며 새로 설정하면 기존 알람을 덮어씀
